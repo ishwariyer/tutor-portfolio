@@ -15,6 +15,16 @@ navMenu.querySelectorAll('.nav-link').forEach(link => {
     });
 });
 
+// Close mobile menu when tapping outside
+document.addEventListener('click', (e) => {
+    if (navMenu.classList.contains('active') &&
+        !navMenu.contains(e.target) &&
+        !navToggle.contains(e.target)) {
+        navMenu.classList.remove('active');
+        navToggle.classList.remove('active');
+    }
+});
+
 // Navbar shadow on scroll
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
@@ -23,7 +33,19 @@ window.addEventListener('scroll', () => {
     } else {
         navbar.classList.remove('scrolled');
     }
-});
+}, { passive: true });
+
+// Pause testimonials carousel on touch (mobile equivalent of hover)
+const testimonialsScroll = document.querySelector('.testimonials-scroll');
+if (testimonialsScroll) {
+    const track = testimonialsScroll.querySelector('.testimonials-track');
+    testimonialsScroll.addEventListener('touchstart', () => {
+        track.style.animationPlayState = 'paused';
+    }, { passive: true });
+    testimonialsScroll.addEventListener('touchend', () => {
+        track.style.animationPlayState = 'running';
+    }, { passive: true });
+}
 
 // Fade-in on scroll (Intersection Observer)
 const fadeElements = document.querySelectorAll(
@@ -41,7 +63,7 @@ const observer = new IntersectionObserver(
             }
         });
     },
-    { threshold: 0.15 }
+    { threshold: 0.1 }
 );
 
 fadeElements.forEach(el => observer.observe(el));

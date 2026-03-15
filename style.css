@@ -28,6 +28,13 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    overflow-x: hidden;
+}
+
+@supports (height: 100svh) {
+    html {
+        scroll-padding-top: 70px;
+    }
 }
 
 body {
@@ -36,6 +43,8 @@ body {
     background: var(--bg);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
 }
 
 a {
@@ -91,6 +100,11 @@ img {
     background: var(--accent-light);
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow);
 }
 
 /* ===== Navbar ===== */
@@ -175,11 +189,25 @@ img {
     background: var(--text);
     border-radius: 2px;
     transition: var(--transition);
+    transform-origin: center;
+}
+
+/* Hamburger to X animation */
+.nav-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ===== Hero ===== */
 .hero {
-    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     background: linear-gradient(135deg, var(--bg-alt) 0%, var(--white) 50%, var(--bg-alt) 100%);
@@ -463,6 +491,11 @@ img {
     box-shadow: var(--shadow-lg);
 }
 
+.contact-card:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow);
+}
+
 .contact-icon {
     margin-bottom: 16px;
     color: var(--primary);
@@ -535,6 +568,22 @@ img {
 }
 
 /* ===== Responsive ===== */
+
+/* Disable hover effects on touch devices */
+@media (hover: none) {
+    .subject-card:hover,
+    .stat-card:hover,
+    .contact-card:hover,
+    .btn-primary:hover {
+        transform: none;
+        box-shadow: var(--shadow);
+    }
+
+    .whatsapp-float:hover {
+        transform: none;
+    }
+}
+
 @media (max-width: 900px) {
     .subjects-grid,
     .contact-grid {
@@ -556,45 +605,75 @@ img {
 }
 
 @media (max-width: 640px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero {
+        min-height: 100svh;
+        padding-top: 60px;
+    }
+
+    .hero-greeting {
+        font-size: 0.95rem;
+        letter-spacing: 1.5px;
+    }
+
     .hero-name {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
 
     .hero-tagline {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 28px;
+    }
+
+    .btn {
+        padding: 14px 32px;
+        font-size: 1rem;
+        /* Ensure minimum 48px touch target height */
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .section-title {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
     }
 
-    .subjects-grid,
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .testimonial-card {
-        min-width: 280px;
-        max-width: 280px;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .section-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 32px;
     }
 
     /* Mobile nav */
+    .nav-container {
+        height: 60px;
+        padding: 0 16px;
+    }
+
     .nav-toggle {
         display: flex;
+        /* Ensure 44px minimum touch target */
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
     }
 
     .nav-menu {
         position: fixed;
-        top: 70px;
+        top: 60px;
         left: 0;
         right: 0;
         background: var(--white);
         flex-direction: column;
-        padding: 24px;
+        padding: 16px;
         gap: 4px;
         box-shadow: var(--shadow-lg);
         transform: translateY(-120%);
@@ -609,7 +688,13 @@ img {
     .nav-link {
         width: 100%;
         text-align: center;
-        padding: 12px;
+        padding: 14px 12px;
+        font-size: 1rem;
+        /* 48px touch target */
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .nav-cta {
@@ -621,18 +706,142 @@ img {
     .experience,
     .testimonials,
     .contact {
-        padding: 64px 0;
+        padding: 56px 0;
+    }
+
+    .about-content {
+        gap: 32px;
+        margin-top: 32px;
+    }
+
+    .profile-photo {
+        width: 200px;
+        height: 200px;
+    }
+
+    .about-text p {
+        font-size: 0.95rem;
+    }
+
+    .about-details {
+        gap: 12px;
+    }
+
+    .detail-item {
+        font-size: 0.9rem;
+    }
+
+    .subjects-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .subject-card {
+        padding: 24px 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-top: 32px;
+    }
+
+    .stat-card {
+        padding: 28px 16px;
+    }
+
+    .stat-number {
+        font-size: 2.2rem;
+    }
+
+    .testimonials-scroll {
+        mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+    }
+
+    .testimonial-card {
+        min-width: 280px;
+        max-width: 280px;
+        padding: 24px;
+    }
+
+    .testimonial-quote {
+        font-size: 0.92rem;
+        margin-bottom: 16px;
+    }
+
+    .contact-grid {
+        gap: 12px;
+    }
+
+    .contact-card {
+        padding: 28px 20px;
+        /* Ensure good touch target */
+        min-height: 48px;
+    }
+
+    .contact-icon svg {
+        width: 32px;
+        height: 32px;
     }
 
     .whatsapp-float {
-        bottom: 20px;
-        right: 20px;
-        width: 52px;
-        height: 52px;
+        bottom: 16px;
+        right: 16px;
+        width: 56px;
+        height: 56px;
     }
 
     .whatsapp-float svg {
-        width: 26px;
-        height: 26px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .footer {
+        padding: 32px 0;
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra small phones (< 380px) */
+@media (max-width: 380px) {
+    .hero-name {
+        font-size: 1.7rem;
+    }
+
+    .hero-tagline {
+        font-size: 0.95rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .section-title {
+        font-size: 1.35rem;
+    }
+
+    .profile-photo {
+        width: 160px;
+        height: 160px;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .stat-card {
+        padding: 20px 12px;
+    }
+
+    .testimonial-card {
+        min-width: 250px;
+        max-width: 250px;
+        padding: 20px;
+    }
+
+    .testimonial-quote {
+        font-size: 0.85rem;
     }
 }
